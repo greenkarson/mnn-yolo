@@ -1,4 +1,42 @@
 # Usage
+## Convert Model
+安装 MNN 模型转换工具
+``` bash
+pip install -i http://mirrors.aliyun.com/pypi/simple/ --trusted-host mirrors.aliyun.com aliyun-log-python-sdk
+pip install -i http://mirrors.aliyun.com/pypi/simple/ --trusted-host mirrors.aliyun.com "MNN==3.1.3"
+```
+模型导出
+``` python
+from ultralytics import YOLO
+model = YOLO(model='/mnt/quedoulin/github_code/ultralytics/official_model/yolov8n.pt')
+model.fuse()  
+model.info(verbose=True)  # Print model information
+model.export(format='mnn')
+```
+
+MNN 源码编译
+```bash
+git clone https://github.com/alibaba/MNN.git
+cd MNN
+./schema/generate.sh
+mkdir build && cd build
+cmake -DMNN_BUILD_OPENCV=ON -DMNN_IMGCODECS=ON ..
+make -j8
+```
+
+项目运行
+``` bash
+cp MNN/build/express/libMNN_Express.so /path/to/libs
+cp MNN/build/libMNN.so /path/to/libs
+cp MNN/build/tools/cv/libMNNOpenCV.so /path/to/libs
+cp MNN/include /path/to/include
+cp MNN/tools/cv/include /path/to/include
+
+mkdir build && cd build
+cmake ..
+make -j4
+./yolov8_demo yolov8n.mnn test.jpg
+```
 
 ## Compile MNN library
 ### Linx/Mac
